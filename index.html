@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Feliz cumpleaños, Gruñonsita</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--uva:#43186b;--lila:#dcc6f7;--claro:#f6effe;--choco:#4b2316;--rosa:#ff6b95;--ink:#2a0f45}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--uva);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,64px)}h2{font-size:clamp(32px,5vw,48px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:62ch}
+section,footer{padding:clamp(48px,8vw,96px) max(5vw,18px)}
+.in{max-width:1080px;margin:auto}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px;touch-action:manipulation}
+.btn{background:var(--rosa);color:var(--ink);font-weight:700;padding:10px 24px;border-radius:99px}
+:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+.noche{background:var(--uva);color:#fff}.lila{background:var(--lila)}.claro{background:var(--claro)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#inicio{min-height:100svh;display:grid;align-items:center;overflow:hidden}
+#inicio .in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;width:100%}
+#arco{position:relative;max-width:430px;width:100%;margin:auto;aspect-ratio:4/5}
+#arco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:999px 999px 24px 24px}
+#arco .fondo{position:absolute;inset:0;background:var(--lila);border-radius:999px 999px 24px 24px}
+#arco svg{position:absolute;left:-9%;bottom:-7%;width:118%;overflow:visible}
+#dia27{text-align:center;padding-top:22%;font-weight:600;color:var(--uva)}#dia27 b{display:block;font:400 clamp(100px,17vw,170px)/1 "Yeseva One",serif}
+#cuenta{display:flex;gap:clamp(12px,3vw,28px);margin:24px 0}
+#cuenta b{display:block;font:400 clamp(44px,8vw,72px)/1 "Yeseva One",serif;font-variant-numeric:tabular-nums}
+#cuenta span{color:var(--lila)}
+@media(max-width:680px){#inicio .in{grid-template-columns:1fr}#arco{max-width:min(290px,44svh);order:-1;margin-bottom:26px}}
+#musica{position:fixed;right:14px;bottom:14px;z-index:5;background:#fff;color:var(--uva);font-weight:700;border-radius:99px;padding:8px 18px;box-shadow:0 4px 16px #2a0f4555}
+.petalo{position:fixed;top:-30px;z-index:9;width:14px;height:20px;border-radius:90% 10% 90% 30%;pointer-events:none;animation:cae linear forwards}
+@keyframes cae{to{transform:translate(var(--x),112vh) rotate(720deg)}}
+</style>
+<section id="inicio" class="noche"><div class="in">
+  <div id="espera"><h1>Falta muy poco, Gruñonsita</h1>
+    <p>A medianoche se abre algo que hice para ti. No vale hacer trampa.</p>
+    <div id="cuenta" role="timer"><div><b id="ch">00</b><span>horas</span></div><div><b id="cm">00</b><span>minutos</span></div><div><b id="cs">00</b><span>segundos</span></div></div>
+  </div>
+  <div id="feliz" hidden><h1>Feliz cumpleaños, Gruñonsita</h1>
+    <p>Hoy es 27 de diciembre y todo este sitio es tuyo. Hay velas que apagar, bombones que abrir y una carta al final.</p>
+    <button class="btn" id="empezar">Empezar por el pastel</button></div>
+  <div id="arco"><div class="fondo" id="dia27"><b>27</b>de diciembre</div><img id="portada" src="portada.jpg" alt="Ella, sentada, con el pelo al viento sobre un fondo de flores moradas" hidden><svg id="ramo" viewBox="0 0 400 230" aria-hidden="true"></svg></div>
+</div></section>
+
+<main id="todo" hidden>
+<style>
+#pastel{text-align:center}#pastel p{margin-inline:auto}
+#pastel svg{width:min(100%,520px);display:block;margin:auto}
+.vela{cursor:pointer}.vela .fuego{transform-box:fill-box;transform-origin:50% 100%;animation:arde 1s ease-in-out infinite alternate}
+.vela.off .fuego{display:none}.vela .humo{opacity:0}.vela.off .humo{opacity:.6}
+@keyframes arde{from{transform:scale(.92,1)}to{transform:scale(1.05,1.12)}}
+#deseo{min-height:104px;margin-top:20px}
+</style>
+<section id="pastel" class="lila"><div class="in">
+  <h2>Pide un deseo</h2><p>Piénsalo bien y toca cada vela para apagarla.</p>
+  <svg id="torta" viewBox="0 0 440 330" role="group" aria-label="Pastel de chocolate con cinco velas">
+    <ellipse cx="220" cy="306" rx="205" ry="18" fill="#b793e0"/><ellipse cx="220" cy="298" rx="195" ry="17" fill="#fff"/>
+    <path d="M60 190h320v92q0 18-160 18T60 282z" fill="#4b2316"/><path d="M300 190h80v92q0 10-80 15z" fill="#38180e"/>
+    <path d="M60 236q160 22 320 0v12q-160 22-320 0z" fill="#dcc6f7"/>
+    <path d="M60 172q0-24 160-24t160 24v26q-4 22-22 20-14-2-16-18-6 34-26 34t-22-28q-8 18-24 18t-20-14q-6 32-28 32t-24-30q-6 16-22 16t-22-16q-4 24-22 24t-20-24q-6 14-20 12-18-4-12-28z" fill="#8a4fc7"/>
+    <ellipse cx="220" cy="172" rx="160" ry="24" fill="#a56be0"/><g id="velas"></g><g id="adorno"></g>
+  </svg>
+  <div id="deseo" aria-live="polite"><button class="btn" id="soplar">Soplar todas</button></div>
+</div></section>
+
+<style>
+#historia ol{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+#historia li{border-top:3px solid var(--lila);padding-top:26px;position:relative}
+#historia li svg{position:absolute;top:-23px;left:-6px;width:44px}
+#historia time{display:block;font:400 30px/1.1 "Yeseva One",serif;color:var(--lila);margin-bottom:10px}
+@media(max-width:820px){#historia ol{grid-template-columns:1fr;gap:0}#historia li{border-top:0;border-left:3px solid var(--lila);padding:0 0 34px 34px;margin-left:20px}#historia li svg{left:-24px;top:-6px}}
+</style>
+<section id="historia" class="noche"><div class="in"><h2>Nuestra historia</h2><ol id="hitos"></ol></div></section>
+
+<style>
+#fotos .g{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:28px}
+#fotos button{padding:0;display:flex;flex-direction:column;text-align:left;grid-column:span 3}#fotos button:nth-child(3n+1){grid-column:1/-1}
+#fotos img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+#fotos button:nth-child(3n+1) img{aspect-ratio:16/10;object-position:50% 45%}
+#fotos span{display:block;padding-top:10px;font-weight:600}
+dialog{border:0;padding:0;background:none;color:#fff;max-width:94vw;max-height:94vh;text-align:center}
+dialog::backdrop{background:#1d0833ee}dialog img{max-width:94vw;max-height:74vh;border-radius:10px}dialog p{margin:12px auto}
+</style>
+<section id="fotos" class="claro"><div class="in"><h2>Tú y yo</h2><p>Toca una foto para verla en grande.</p><div class="g" id="galeria"></div></div></section>
+<dialog id="visor" aria-label="Foto ampliada"><img id="vimg" src="juntos.jpg" alt=""><p id="vtxt"></p><button class="btn" id="vcerrar">Cerrar</button></dialog>
+
+<style>
+#tiempo{background:var(--rosa)}#reloj{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:24px}
+#reloj b{display:block;font:400 clamp(44px,8vw,84px)/1 "Yeseva One",serif;font-variant-numeric:tabular-nums}#reloj span{font-weight:600}
+@media(max-width:680px){#reloj{grid-template-columns:repeat(3,1fr);row-gap:26px}}
+</style>
+<section id="tiempo"><div class="in"><h2>Llevamos juntos</h2><div id="reloj"></div><p style="margin:26px 0 0">Desde el 15 de mayo de 2025, y sigue contando.</p></div></section>
+
+<style>
+#bombones{background:var(--choco);color:#fff}
+#caja{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;background:#7a3fb8;padding:18px;border-radius:26px;margin-top:28px}
+#caja button{background:#2e130b;border-radius:18px;min-height:190px;padding:16px;display:grid;place-items:center;text-align:center}
+#caja svg{width:min(120px,90%)}#caja button[aria-expanded=true]{background:var(--claro);color:var(--ink);font-weight:600}
+@media(max-width:600px){#caja{grid-template-columns:1fr 1fr;gap:10px;padding:12px}#caja button{min-height:170px;padding:12px;font-size:16px;line-height:1.4}}
+</style>
+<section id="bombones"><div class="in"><h2>Seis razones por las que te amo</h2><p>Van dentro de chocolates, porque te conozco. Toca uno.</p><div id="caja"></div></div></section>
+
+<style>
+#quiz .op{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+#quiz .op button{background:#fff;border-radius:14px;padding:16px 18px;text-align:left;font-weight:600}
+#quiz .op .si{background:var(--uva);color:#fff}#quiz .op .no{background:var(--rosa)}
+@media(max-width:600px){#quiz .op{grid-template-columns:1fr}}
+</style>
+<section id="quiz" class="lila"><div class="in"><h2>¿Cuánto te acuerdas de nosotros?</h2><div class="caja" id="qz" aria-live="polite"></div></div></section>
+
+<style>
+#cupones .g{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.cupon{background:var(--uva);color:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;-webkit-mask:radial-gradient(circle 12px at 0 62%,#0000 98%,#000) 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% 62%,#0000 98%,#000) 100%/51% 100% no-repeat;mask:radial-gradient(circle 12px at 0 62%,#0000 98%,#000) 0/51% 100% no-repeat,radial-gradient(circle 12px at 100% 62%,#0000 98%,#000) 100%/51% 100% no-repeat}
+.cupon p{flex:1;color:var(--lila)}.cupon.ya{background:#b79fd2;color:var(--ink)}.cupon.ya p{color:var(--ink)}.cupon.ya .btn{background:#fff}
+@media(max-width:820px){#cupones .g{grid-template-columns:1fr 1fr}}@media(max-width:560px){#cupones .g{grid-template-columns:1fr}}
+</style>
+<section id="cupones" class="claro"><div class="in"><h2>Vales para ti</h2><p>Canjea el que quieras y enséñame la pantalla. No tienen fecha de vencimiento.</p><div class="g" id="vales"></div></div></section>
+
+<style>
+#carta{text-align:center}#sobre{width:min(100%,440px);padding:0}#sobre svg{width:100%;display:block}
+#hoja{background:#fffaf5;color:var(--ink);text-align:left;max-width:720px;margin:auto;padding:clamp(24px,6vw,60px);border-radius:6px}
+#hoja h3{font-size:clamp(26px,4vw,34px)}#hoja p{max-width:none}#hoja p:last-child{margin:0;font-weight:700}
+footer{background:var(--ink);color:var(--lila);text-align:center;padding-bottom:96px}footer p{margin:auto}
+</style>
+<section id="carta" class="noche"><div class="in"><h2 id="tcarta" tabindex="-1">Lo más importante</h2>
+<button id="sobre" aria-label="Abrir la carta"><svg viewBox="0 0 440 290"><rect x="10" y="20" width="420" height="260" rx="12" fill="#dcc6f7"/><path d="M10 270 180 140h80l170 130q0 10-12 10H22q-12 0-12-10z" fill="#c9abed"/><path d="M12 26q4-6 12-6h392q8 0 12 6L236 172q-16 12-32 0z" fill="#efe2fd"/><path d="M220 196c-46-28-42-62-20-62 12 0 18 8 20 16 2-8 8-16 20-16 22 0 26 34-20 62z" fill="#ff6b95"/></svg><b>Toca el sobre para abrirla</b></button>
+<article id="hoja" hidden>
+<h3>❤️ Para el amor de mi vida, en su cumpleaños</h3>
+<p>Mi amor,</p>
+<p>Hoy es un día muy especial, porque un día como hoy llegó al mundo una persona maravillosa, una persona que, sin imaginarlo, algún día se convertiría en alguien tan importante para mí. Hoy celebro tu vida, tu existencia y la enorme bendición que significa tenerte a mi lado.</p>
+<p>Quiero que sepas que no hay palabras suficientes para explicarte lo mucho que significas para mí. Desde que llegaste a mi vida, te has convertido en una parte muy bonita de mis días, en esa persona que puede sacarme una sonrisa incluso cuando las cosas no van bien, en quien pienso cuando me despierto y en quien quisiera tener a mi lado al terminar cada día.</p>
+<p>No quiero desearte solamente un feliz cumpleaños. Quiero desearte una vida llena de felicidad, de sueños cumplidos, de oportunidades, de salud y de momentos que te hagan sentir lo maravillosa que eres. Quiero verte crecer, cumplir tus metas, superar tus miedos y convertirte en esa mujer que tanto sueñas ser. Y, si la vida me lo permite, quiero estar ahí para aplaudir cada uno de tus logros y abrazarte en cada momento difícil.</p>
+<p>Perdóname si alguna vez no he sabido demostrarte todo lo que siento, si en algún momento mis acciones no han estado a la altura de mis palabras o si no he sabido darte todo el amor y la atención que mereces. Nunca dudes de que eres alguien demasiado importante para mí. No eres una persona más en mi vida; eres alguien con quien quiero construir recuerdos, vivir experiencias, aprender, crecer y compartir muchísimos cumpleaños más.</p>
+<p>Quiero seguir conociéndote, seguir enamorándome de ti, seguir descubriendo nuevas razones para amarte y seguir eligiéndote incluso en los días difíciles. Porque para mí el amor no consiste solamente en estar en los momentos bonitos, sino también en quedarse, comprenderse, apoyarse y luchar juntos cuando las cosas no sean fáciles.</p>
+<p>Si pudiera pedir un deseo hoy, sería que la vida te regale muchísimos años más, que nunca pierdas esa esencia tan bonita que te hace única y que jamás te falten motivos para sonreír. Y egoístamente pediría que me permita estar presente en muchos de esos años, tomarte de la mano y recordarte todos los días lo hermosa y especial que eres para mí.</p>
+<p>Feliz cumpleaños, mi princesa. Gracias por existir, por llegar a mi vida y por permitirme ser parte de la tuya. Espero poder hacerte tan feliz como tú me haces a mí. Nunca olvides que tienes a alguien que te ama, que cree en ti y que desea verte triunfar en todo lo que te propongas.</p>
+<p>Te amo muchísimo, más de lo que estas palabras pueden expresar. Que este nuevo año de vida sea tan hermoso como tu corazón.</p>
+<p>Con todo mi amor, hoy, mañana y siempre. ❤️</p>
+</article></div></section>
+<footer><p>Hecho para ti, 27 de diciembre de 2026</p></footer>
+</main>
+<button id="musica" aria-pressed="false" hidden>Poner música</button>
+
+<script>{
+/* ===== DATOS: edita aquí ===== */
+const CUMPLE=Date.parse('2026-12-27T00:00:00-04:00'), INICIO=Date.parse('2025-05-15T00:00:00-04:00');
+const HITOS=[['12 de febrero de 2025','La primera cita','La primera vez que hablamos a solas, tú y yo.'],
+['18 de febrero de 2025','El primer beso','Seis días después de esa cita.'],
+['15 de mayo de 2025','Tú y yo, juntos','El día en que empezó a contar nuestro reloj.'],
+['14 de agosto de 2025','Mi cumpleaños más memorable','Lo fue porque lo pasé contigo. Hoy me toca a mí celebrarte.']];
+const FOTOS=[['juntos.jpg','Nosotros dos','Los dos juntos en una selfie bajo un árbol'],
+['gap.jpg','Esa mirada tuya','Ella sonríe con el pelo sobre la cara'],
+['beso.jpg','Aquí me quedaría siempre','Él le da un beso con los ojos cerrados'],
+['besito.jpg','Tus besos','Ella le da un beso en la mejilla'],
+['espiral.jpg','También somos así de guapos','Selfie de los dos con un filtro que les tuerce la cara'],
+['palomas.jpg','Tú y yo, versión palomas','Dos palomas pegadas pico con pico']];
+const RAZONES=['Lo intensa que eres para buscarme','Lo tierna que eres conmigo','Cómo me cuidas','Que me apoyas en cualquier cosa que quiera hacer','La paciencia que me tienes','Lo mucho que insistes en lo que quieres conmigo a futuro'];
+const QUIZ=[['¿Qué día hablamos a solas por primera vez, en una cita?',['14 de febrero de 2025','12 de febrero de 2025','1 de marzo de 2025','18 de enero de 2025'],1],
+['¿Cuántos días pasaron entre esa cita y el primer beso?',['Dos','Diez','Seis','Un mes'],2],
+['¿Qué fecha marca el inicio de lo nuestro?',['15 de mayo de 2025','5 de mayo de 2025','15 de abril de 2025','14 de agosto de 2025'],0],
+['¿Dónde estábamos el 14 de agosto de 2025?',['En nuestra primera cita','Dándonos el primer beso','Peleando por un chocolate','Juntos, celebrando mi cumpleaños'],3],
+['¿Qué es lo que más me gusta de ti?',['Tu ternura','Tu paciencia','Cómo me cuidas','Todo lo anterior'],3]];
+const VALES=[['Un día de compras','Tú eliges las tiendas y yo cargo las bolsas.'],['Un ramo de flores','Moradas, si las encuentro.'],['Una caja de chocolates','Prometo no comerme ninguno.'],['Una noche de películas','Eliges tú y no me quejo.'],['Un masaje','Sin mirar el reloj.'],['Un deseo libre','Lo que tú quieras. Úsalo bien.']];
+/* ============================= */
+const $=i=>document.getElementById(i),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const flor=(x,y,r,a,b,n=8)=>`<g transform="translate(${x} ${y})">${[0,1].map(k=>Array.from({length:n},(_,i)=>`<ellipse cy="${-r*(k?.42:.6)}" rx="${r*(k?.2:.3)}" ry="${r*(k?.32:.42)}" fill="${k?b:a}" transform="rotate(${i*360/n+k*22})"/>`).join('')).join('')}<circle r="${r*.2}" fill="#4b2316"/></g>`;
+const hoja=(x,y,g,l=60)=>`<path transform="translate(${x} ${y}) rotate(${g})" d="M0 0Q${l*.35} ${-l/2} 0 ${-l}Q${-l*.35} ${-l/2} 0 0z" fill="#3f8f5f"/>`;
+$('ramo').innerHTML=hoja(40,150,-50,80)+hoja(120,120,-15,80)+hoja(290,110,20,85)+hoja(365,150,55,80)+hoja(200,130,0,80)+
+flor(125,120,48,'#c79bf2','#f1e4ff')+flor(290,112,52,'#ff6b95','#ffc2d3')+flor(208,140,60,'#8a4fc7','#c79bf2',10)+flor(50,165,54,'#ff6b95','#ffc2d3')+flor(352,170,56,'#c79bf2','#f1e4ff',10)+flor(130,190,50,'#fff','#e7d5fb')+flor(272,196,46,'#fff','#e7d5fb');
+$('adorno').innerHTML=[70,370].map(x=>flor(x,186,24,'#ff6b95','#ffc2d3')).join('');
+
+const fiesta=(n=70)=>{if(quieto)return;const c=['#ff6b95','#dcc6f7','#fff','#a56be0'];for(let i=0;i<n;i++){const p=document.createElement('i');p.className='petalo';p.style.cssText=`left:${Math.random()*100}%;background:${c[i%4]};--x:${Math.random()*160-80}px;animation-duration:${3+Math.random()*3}s;animation-delay:${Math.random()*1.5}s`;p.onanimationend=()=>p.remove();document.body.append(p)}};
+
+/* cuenta regresiva */
+let abierto=false,toques=0;
+const abrir=f=>{if(abierto)return;abierto=true;$('espera').hidden=true;for(const i of['feliz','portada','todo','musica'])$(i).hidden=false;fiesta(f?110:50)};
+$('arco').addEventListener('click',()=>{if(!abierto&&++toques>=5)abrir(true)});/* 5 toques al ramo: vista previa */
+$('empezar').onclick=()=>$('pastel').scrollIntoView();
+const dos=n=>String(n).padStart(2,'0');
+$('reloj').innerHTML=['años','meses','días','horas','minutos','segundos'].map(t=>`<div><b>0</b><span>${t}</span></div>`).join('');
+const nums=[...$('reloj').querySelectorAll('b')],noms=[...$('reloj').querySelectorAll('span')],uno=['año','mes','día','hora','minuto','segundo'],mas=['años','meses','días','horas','minutos','segundos'];
+const tic=()=>{const ya=Date.now(),f=CUMPLE-ya;
+ if(f<=0)abrir(f>-3000);else{const s=Math.ceil(f/1000);$('ch').textContent=dos(Math.floor(s/3600));$('cm').textContent=dos(Math.floor(s/60)%60);$('cs').textContent=dos(s%60)}
+ const a=new Date(INICIO-144e5),b=new Date(ya-144e5),en=m=>Date.UTC(a.getUTCFullYear(),a.getUTCMonth()+m,a.getUTCDate());
+ let m=(b.getUTCFullYear()-a.getUTCFullYear())*12+b.getUTCMonth()-a.getUTCMonth();if(en(m)>b)m--;
+ const r=Math.floor((b-en(m))/1000);[Math.floor(m/12),m%12,Math.floor(r/86400),Math.floor(r/3600)%24,Math.floor(r/60)%60,r%60].forEach((v,i)=>{nums[i].textContent=v;noms[i].textContent=v===1?uno[i]:mas[i]})};
+tic();setInterval(tic,1000);
+
+/* pastel */
+$('velas').innerHTML=[[110,164],[165,172],[220,176],[275,172],[330,164]].map(([x,y],i)=>`<g class="vela" role="button" tabindex="0" aria-label="Vela ${i+1}"><rect x="${x-26}" y="${y-125}" width="52" height="128" fill="transparent"/><rect x="${x-7}" y="${y-70}" width="14" height="72" rx="4" fill="${i%2?'#fff':'#ff6b95'}"/><path d="M${x} ${y-70}v-9" stroke="#2a0f45" stroke-width="2.5"/><path class="humo" d="M${x} ${y-84}q-9-10 0-19t0-18" fill="none" stroke="#7d6a93" stroke-width="3" stroke-linecap="round"/><g class="fuego"><path d="M${x} ${y-112}q15 19 8 29-8 8-16 0-7-10 8-29z" fill="#ff8a3d"/><path d="M${x} ${y-98}q7 10 3 15-3 4-6 0-4-5 3-15z" fill="#fff0b3"/></g></g>`).join('');
+const velas=[...document.querySelectorAll('.vela')];
+const apaga=v=>{if(v.classList.contains('off'))return;v.classList.add('off');if(velas.every(x=>x.classList.contains('off'))){fiesta();$('deseo').innerHTML='<h3>Deseo pedido</h3><p>No me lo cuentes, que no se cumple. El mío ya lo tengo leyendo esto.</p><button class="btn" id="otra">Encender otra vez</button>';$('otra').onclick=()=>{velas.forEach(x=>x.classList.remove('off'));poneSoplar()}}};
+const poneSoplar=()=>{$('deseo').innerHTML='<button class="btn" id="soplar">Soplar todas</button>';$('soplar').onclick=()=>velas.forEach((v,i)=>setTimeout(()=>apaga(v),i*140))};
+poneSoplar();velas.forEach(v=>{v.onclick=()=>apaga(v);v.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();apaga(v)}}});
+
+$('hitos').innerHTML=HITOS.map(([f,t,d],i)=>`<li><svg viewBox="-24 -24 48 48" aria-hidden="true">${flor(0,0,24,i%2?'#c79bf2':'#ff6b95',i%2?'#f1e4ff':'#ffc2d3')}</svg><time>${f}</time><h3>${t}</h3><p>${d}</p></li>`).join('');
+
+/* fotos */
+$('galeria').innerHTML=FOTOS.map(([s,t,a])=>`<button><img src="${s}" alt="${a}"><span>${t}</span></button>`).join('');
+[...$('galeria').children].forEach((b,i)=>b.onclick=()=>{$('vimg').src=FOTOS[i][0];$('vimg').alt=FOTOS[i][2];$('vtxt').textContent=FOTOS[i][1];$('visor').showModal()});
+$('vcerrar').onclick=()=>$('visor').close();$('visor').onclick=e=>{if(e.target===$('visor'))$('visor').close()};
+
+/* bombones */
+const bombon=i=>`<svg viewBox="0 0 120 100" aria-hidden="true"><ellipse cx="60" cy="84" rx="50" ry="12" fill="#a56be0"/><path d="${i%2?'M16 78V40q0-22 44-22t44 22v38q-44 16-88 0z':'M60 90C-2 54 14 12 40 14q14 1 20 14 6-13 20-14c26-2 42 40-20 76z'}" fill="#7b3f27"/><path d="M34 34q8-9 20-7" fill="none" stroke="#c08263" stroke-width="6" stroke-linecap="round"/><path d="M30 58q12-12 20 0t20 0 20 0" fill="none" stroke="${i%3?'#dcc6f7':'#ff6b95'}" stroke-width="5" stroke-linecap="round"/></svg>`;
+$('caja').innerHTML=RAZONES.map((_,i)=>`<button aria-expanded="false" aria-label="Bombón ${i+1}">${bombon(i)}</button>`).join('');
+[...$('caja').children].forEach((b,i)=>b.onclick=()=>{const si=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',si);b.innerHTML=si?`<span>${RAZONES[i]}</span>`:bombon(i);si?b.removeAttribute('aria-label'):b.setAttribute('aria-label','Bombón '+(i+1))});
+
+/* quiz */
+let q=0,pts=0;
+const pinta=()=>{if(q>=QUIZ.length){const t=pts===5?'Perfecto. Te acuerdas de todo y me encanta.':pts>=3?'Muy bien. Lo que falta lo repasamos en una cita.':'Gruñonsita, toca repasar nuestra historia. Con besos.';$('qz').innerHTML=`<h3>${pts} de ${QUIZ.length}</h3><p>${t}</p><button class="btn" id="rep">Jugar otra vez</button>`;if(pts===5)fiesta();$('rep').onclick=()=>{q=pts=0;pinta()};return}
+ const [p,o,c]=QUIZ[q];$('qz').innerHTML=`<p>Pregunta ${q+1} de ${QUIZ.length}</p><h3>${p}</h3><div class="op">${o.map(x=>`<button>${x}</button>`).join('')}</div><div id="sig"></div>`;
+ const bs=[...$('qz').querySelectorAll('.op button')];bs.forEach((b,i)=>b.onclick=()=>{bs.forEach(x=>x.disabled=true);bs[c].classList.add('si');if(i===c)pts++;else b.classList.add('no');$('sig').innerHTML=`<p><b>${i===c?'¡Eso!':'Casi. Era: '+o[c]+'.'}</b></p><button class="btn">${q<QUIZ.length-1?'Siguiente':'Ver resultado'}</button>`;$('sig').querySelector('button').onclick=()=>{q++;pinta()}})};
+pinta();
+
+/* vales */
+let ya=[];try{ya=JSON.parse(localStorage.getItem('vales'))||[]}catch{}
+const vales=()=>{$('vales').innerHTML=VALES.map(([t,d],i)=>`<div class="cupon ${ya.includes(i)?'ya':''}"><h3>${t}</h3><p>${d}</p><button class="btn" aria-label="${ya.includes(i)?'Deshacer':'Canjear'}: ${t}">${ya.includes(i)?'Canjeado (deshacer)':'Canjear'}</button></div>`).join('');
+ [...$('vales').querySelectorAll('button')].forEach((b,i)=>b.onclick=()=>{const n=!ya.includes(i);ya=n?[...ya,i]:ya.filter(x=>x!==i);try{localStorage.setItem('vales',JSON.stringify(ya))}catch{}if(n)fiesta(25);vales();$('vales').querySelectorAll('button')[i].focus({preventScroll:true})})};
+vales();
+
+$('sobre').onclick=()=>{$('sobre').hidden=true;$('hoja').hidden=false;$('tcarta').focus({preventScroll:true});fiesta(40)};
+
+/* cajita de música: melodía tradicional de cumpleaños */
+let ac,timer,suena=false;
+const N=[[67,.75],[67,.25],[69,1],[67,1],[72,1],[71,2],[67,.75],[67,.25],[69,1],[67,1],[74,1],[72,2],[67,.75],[67,.25],[79,1],[76,1],[72,1],[71,1],[69,1],[77,.75],[77,.25],[76,1],[72,1],[74,1],[72,3]];
+const toca=()=>{let t=ac.currentTime+.1;for(const [n,d] of N){for(const [k,v] of [[1,.16],[3,.03]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=440*2**((n+5-69)/12)*k;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+1.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.4)}t+=d*.55}timer=setTimeout(toca,(t-ac.currentTime+.8)*1000)};
+$('musica').onclick=()=>{suena=!suena;clearTimeout(timer);if(ac)ac.close();ac=null;if(suena){try{ac=new (window.AudioContext||webkitAudioContext)();ac.resume();toca()}catch{suena=false}}$('musica').textContent=suena?'Quitar música':'Poner música';$('musica').setAttribute('aria-pressed',suena)};
+}</script></body></html>
